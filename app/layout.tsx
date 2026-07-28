@@ -22,7 +22,7 @@ const bodyFont = IBM_Plex_Sans_Thai({
 });
 
 export const metadata: Metadata = {
-  title: "Web Portfolio — สหกิจศึกษา",
+  title: "Khachaphak Cheepsattayakorn | Portfolio",
   description: "Cooperative education web portfolio",
 };
 
