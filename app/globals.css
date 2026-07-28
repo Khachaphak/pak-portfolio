@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0B0F14;
+  --panel: #121821;
+  --panel-soft: #171F2A;
+  --line: rgba(255, 255, 255, 0.09);
+  --primary: #185FA5;
+  --primary-light: #4C8FD1;
+  --accent-green: #3FBF7F;
+  --accent-amber: #E0A93A;
+  --text: #E7ECF2;
+  --text-soft: #8B97A6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(900px 560px at 8% -8%, rgba(24, 95, 165, 0.22), transparent 60%),
+    radial-gradient(700px 480px at 95% 8%, rgba(63, 191, 127, 0.12), transparent 60%),
+    radial-gradient(600px 500px at 50% 100%, rgba(24, 95, 165, 0.10), transparent 65%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, auto, 42px 42px, 42px 42px;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+  line-height: 1.65;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.fill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1.5px dashed var(--accent-amber);
+  border-radius: 6px;
+  color: #e0c489;
+  background: rgba(224, 169, 58, 0.08);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.fill-tag::before {
+  content: "✎";
+  font-size: 0.9em;
+}
+
+.fill-block {
+  display: block;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--accent-amber);
+  border-radius: 12px;
+  color: #e0c489;
+  background: rgba(224, 169, 58, 0.06);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9rem;
+}
+
+.note-banner {
+  background: rgba(224, 169, 58, 0.08);
+  border: 1px solid var(--accent-amber);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  color: #e0c489;
+  margin-bottom: 24px;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+.fade-swap {
+  animation: fade-swap-in 0.4s ease;
+}
+
+@keyframes fade-swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, 60px) scale(1.15); }
+}
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -30px) scale(1.1); }
+}
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -50px) scale(1.2); }
+}
+@keyframes scan-sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-fx .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+}
+.bg-fx .orb-1 {
+  width: 420px; height: 420px;
+  top: -5%; left: 5%;
+  background: var(--primary);
+  animation: orb-float-1 14s ease-in-out infinite;
+}
+.bg-fx .orb-2 {
+  width: 360px; height: 360px;
+  top: 30%; right: 0%;
+  background: var(--accent-green);
+  animation: orb-float-2 18s ease-in-out infinite;
+}
+.bg-fx .orb-3 {
+  width: 320px; height: 320px;
+  bottom: -5%; left: 35%;
+  background: var(--primary-light);
+  animation: orb-float-3 16s ease-in-out infinite;
+}
+
+.bg-fx .scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, rgba(76, 143, 209, 0.12), transparent);
+  animation: scan-sweep 9s linear infinite;
+}
